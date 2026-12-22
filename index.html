@@ -25,6 +25,28 @@
 <meta name="twitter:description" content="Un colind cântat de Rebeca. Apasă și ascultă-l pe YouTube!">
 <meta name="twitter:image" content="https://danigeamanu.github.io/altfel-de-colind/thumbnail.jpg">
 
+<script>
+  // Redirect people straight to the video. Link-preview crawlers (Facebook, WhatsApp)
+  // do not run JavaScript, so they still read the tags above.
+  // On phones, open the YouTube app (people are signed in there, so the view counts);
+  // inside Facebook's own browser a plain youtube.com link would ask them to sign in.
+  (function () {
+    var id = "P-KqLy1tCUc";
+    var web = "https://www.youtube.com/watch?v=" + id;
+    var ua = navigator.userAgent || "";
+    if (/Android/i.test(ua)) {
+      location.replace("intent://www.youtube.com/watch?v=" + id +
+        "#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=" +
+        encodeURIComponent(web) + ";end");
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      location.href = "youtube://www.youtube.com/watch?v=" + id;
+      setTimeout(function () { if (!document.hidden) location.replace(web); }, 1500);
+    } else {
+      location.replace(web);
+    }
+  })();
+</script>
+
 <style>
   * { box-sizing: border-box; }
   body {
